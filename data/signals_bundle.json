@@ -2,18 +2,18 @@
   "schema_version": "2.0.0",
   "product": "SignalSwitch.ai B2B Commercial Edition",
   "live_url": "https://frebericwong.github.io/signalswitch-b2b-pwa/",
-  "generated_at_utc": "2026-12-14T04:34:20Z",
+  "generated_at_utc": "2026-12-14T14:19:55Z",
   "usd_to_hkd": 7.8,
   "prefilter_stats": {
-    "unique_raw_items_scanned": 212,
-    "noise_dropped_by_regex": 208,
-    "noise_drop_rate_pct": 98.11,
-    "passed_regex_prefilter": 4,
+    "unique_raw_items_scanned": 84,
+    "noise_dropped_by_regex": 83,
+    "noise_drop_rate_pct": 98.81,
+    "passed_regex_prefilter": 1,
     "llm_spend_hkd": 0.0,
     "drop_reason_breakdown": {
-      "no_target_competitor_match": 155,
-      "noise_regex_excluded": 23,
-      "no_churn_or_pain_intent": 30
+      "no_target_competitor_match": 73,
+      "noise_regex_excluded": 3,
+      "no_churn_or_pain_intent": 7
     }
   },
   "cfo_guardrails": {
@@ -25,6 +25,36 @@
   },
   "signals_count": 24,
   "signals": [
+    {
+      "id": "hn_50756546",
+      "source_platform": "hackernews",
+      "source_url": "https://news.ycombinator.com/item?id=50756546",
+      "author": "gobdovan",
+      "author_handle": "gobdovan",
+      "published_at": "2026-12-04T04:43:13Z",
+      "title": "I quit big tech to build with AI",
+      "quote_snippet": "How do you replace Mailchimp with that exactly? Wasn't Mailchimp's point that they offer email delivery infrastructure?",
+      "category": "crm_email_hubspot",
+      "intent_score": 74,
+      "pain_tag": "churn_migration",
+      "recommended_reply_draft": "Appreciate the candid breakdown on Mailchimp (@gobdovan). Teams switching away from legacy suites usually win early traction by publishing a transparent side-by-side TCO + setup comparison page for active switchers.",
+      "vs_competitor_name": "Mailchimp",
+      "vs_savings_note": "Captured via 100% official hackernews public API after HK$0 regex prefilter.",
+      "data_provenance": "live_public_api",
+      "incumbent_slug": "mailchimp",
+      "matched_incumbents": [
+        "mailchimp"
+      ],
+      "trigger_code": "UX_BLOAT_CHURN",
+      "trigger_label": "Enterprise Bloat & Workflow Friction",
+      "buyer_persona": "SaaS Founder / Product Lead",
+      "deal_stage": "Signal Captured — Ready for Outreach",
+      "b2b_playbooks": {
+        "founder_peer": "Appreciate the candid breakdown on Mailchimp (@gobdovan). Teams switching away from legacy suites usually win early traction by publishing a transparent side-by-side TCO + setup comparison page for active switchers.",
+        "tco_roi": "Hi @gobdovan — running the 1-year TCO math against Mailchimp: eliminating enterprise lock-in, per-seat bloat, and usage taxes cuts annual spend dramatically while keeping compliance 100% public-API clean.",
+        "agency_abm": "Hey @gobdovan — for RevOps and growth agencies tracking Mailchimp churn (Enterprise Bloat & Workflow Friction), routing verified public buyer threads directly into HubSpot/Pipedrive/Attio creates ad-free pipeline."
+      }
+    },
     {
       "id": "hn_46692758",
       "source_platform": "hackernews",
@@ -719,37 +749,6 @@
         "founder_peer": "Really sharp empirical check across those 10 SaaS domains—relying on single-source homepage pixels misses huge real buyer/spend intent. Cross-verifying public APIs cleanly without credit bloat is a huge gap for lean B2B GTM teams.",
         "tco_roi": "Hi @devsignal_eng — running the 1-year TCO math against Clay.com / BuiltWith: Avoids US$185-$495/mo Clay enrichment credit waste by pairing multi-source public signals at US$29/mo (84%-94% cheaper). Switching buyers compare Year-1 total cost (base seats + hidden onboarding/usage taxes) before committing. A transparent 'Clay.com / BuiltWith Alternative' breakdown with verified buyer math converts switchers organically at US$29/mo vs enterprise lock-in.",
         "agency_abm": "Hey @devsignal_eng — for agencies & RevOps teams managing multiple accounts off Clay.com / BuiltWith, the real killer is per-seat / response / credit escalation (Usage Cap & Credit Burn Tax). Exporting verified switching threads straight into HubSpot, Pipedrive, or Attio alongside a white-label comparison page turns Clay.com / BuiltWith renewal shock into predictable pipeline without paid ad spend."
-      }
-    },
-    {
-      "id": "hn_41145257",
-      "source_platform": "hackernews",
-      "source_url": "https://news.ycombinator.com/item?id=41145257",
-      "author": "c0mbonat0r",
-      "published_at": "2024-08-03T07:49:34.000Z",
-      "title": "Ask HN: Is there an open source equivalent to a social media listening tool?",
-      "quote_snippet": "similar to https://brand24.com/",
-      "category": "gtm_listening_clay",
-      "intent_score": 70,
-      "pain_tag": "brand24_expensive_social_listening",
-      "recommended_reply_draft": "If you only need high-intent SaaS/product discussions rather than PR vanity metrics, Brand24 ($199-$249/mo after recent hikes) is heavy overkill. Using official public APIs (HN Algolia, Dev.to, GitHub, RSS) plus lightweight regex/intent scoring keeps infra near $0 and avoids scraping bans.",
-      "vs_competitor_name": "Brand24",
-      "vs_savings_note": "Brand24 hiked +33.6% to US$199-$249/mo (HK$1,552-$1,942/mo); SignalSwitch Starter at US$29/mo (HK$226.20/mo) saves US$170-$220/mo (85%-88%).",
-      "data_provenance": "live_public_api",
-      "author_handle": "c0mbonat0r",
-      "incumbent_slug": "brand24",
-      "matched_incumbents": [
-        "brand24",
-        "mention"
-      ],
-      "trigger_code": "PRICE_HIKE_SHOCK",
-      "trigger_label": "Price Hike & Tier Cliff",
-      "buyer_persona": "SaaS Founder / Finance & Ops Lead",
-      "deal_stage": "Signal Captured — Ready for Outreach",
-      "b2b_playbooks": {
-        "founder_peer": "If you only need high-intent SaaS/product discussions rather than PR vanity metrics, Brand24 ($199-$249/mo after recent hikes) is heavy overkill. Using official public APIs (HN Algolia, Dev.to, GitHub, RSS) plus lightweight regex/intent scoring keeps infra near $0 and avoids scraping bans.",
-        "tco_roi": "Hi @c0mbonat0r — running the 1-year TCO math against Brand24: Brand24 hiked +33.6% to US$199-$249/mo (HK$1,552-$1,942/mo); SignalSwitch Starter at US$29/mo (HK$226.20/mo) saves US$170-$220/mo (85%-88%). Switching buyers compare Year-1 total cost (base seats + hidden onboarding/usage taxes) before committing. A transparent 'Brand24 Alternative' breakdown with verified buyer math converts switchers organically at US$29/mo vs enterprise lock-in.",
-        "agency_abm": "Hey @c0mbonat0r — for agencies & RevOps teams managing multiple accounts off Brand24, the real killer is per-seat / response / credit escalation (Price Hike & Tier Cliff). Exporting verified switching threads straight into HubSpot, Pipedrive, or Attio alongside a white-label comparison page turns Brand24 renewal shock into predictable pipeline without paid ad spend."
       }
     }
   ],
