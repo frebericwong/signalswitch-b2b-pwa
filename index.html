@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SignalSwitch.ai — B2B Commercial Edition PWA</title>
+  <meta name="description" content="Live B2B Competitor-Churn Buying Signal Radar, Price-Hike & TCO Seat Matrix, and Procurement Battlecard Studio.">
+
+  <!-- PWA & Android Chrome -->
+  <meta name="theme-color" content="#0b1324">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+
+  <!-- iOS Safari Home-Screen Standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SignalSwitch">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="./icons/apple-touch-icon.png" alt="SignalSwitch.ai emblem" class="brand-icon" width="36" height="36">
+        <div class="brand-copy">
+          <div class="brand-title">SignalSwitch.ai <span class="edition-pill">B2B Commercial</span></div>
+          <div class="brand-sub" id="sync-status-line">Official Public APIs &middot; Offline-Ready PWA</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="main-nav-tabs" role="tablist" aria-label="Primary sections">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-view="radar">Live Intent Radar</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="matrix">Price-Hike &amp; TCO Matrix</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="studio">B2B Battlecard Studio</button>
+        <button type="button" class="nav-tab nav-tab-install" role="tab" aria-selected="false" data-view="install">Install App (iOS/Android)</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="network-status-pill">Ready</span>
+        <button type="button" id="topbar-install-btn" class="btn btn-teal btn-sm">Install App</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-bar" aria-label="Telemetry summary">
+    <div class="container kpi-grid">
+      <div class="kpi-cell">
+        <span class="k">Verified Buyer Signals</span>
+        <span class="v mono" id="kpi-signals-count">24</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="k">HK$0 Regex Noise Filter</span>
+        <span class="v mono accent-teal" id="kpi-noise-drop">98.11% Dropped (208/212)</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="k">Enterprise Incumbents</span>
+        <span class="v mono" id="kpi-incumbents-count">10 Tracked</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="k">LLM &amp; Ad Spend</span>
+        <span class="v mono accent-teal" id="kpi-llm-spend">HK$0.00 (Zero Ads)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-shell">
+    <div id="global-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- TAB 1: LIVE INTENT RADAR -->
+    <section id="view-radar" class="panel-section" aria-label="Live Intent Radar">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">OFFICIAL PUBLIC API STREAM &middot; ZERO PRIVATE PII</span>
+          <h1>Live Competitor-Churn Intent Radar</h1>
+          <p class="muted">Pre-filtered public buying threads from Hacker News &amp; Dev.to with buying triggers, buyer personas, 3 outreach playbooks, and instant CRM CSV export.</p>
+        </div>
+        <div class="crm-export-bar">
+          <label class="sr-only" for="crm-preset-select">CRM Export Format</label>
+          <select id="crm-preset-select" aria-label="CRM Export Format">
+            <option value="hubspot">HubSpot Deals CSV</option>
+            <option value="pipedrive">Pipedrive Leads CSV</option>
+            <option value="attio">Attio Pipeline CSV</option>
+            <option value="standard">Standard Signal CSV</option>
+          </select>
+          <button type="button" id="export-csv-btn" class="btn btn-teal">Export CRM CSV (HubSpot / Pipedrive / Attio)</button>
+        </div>
+      </div>
+
+      <div class="toolbar-grid">
+        <div class="field-group">
+          <label for="radar-search">Search Signals</label>
+          <input type="search" id="radar-search" placeholder="Search quote, tool, author, pain tag...">
+        </div>
+        <div class="field-group">
+          <label for="filter-incumbent">Incumbent Vendor</label>
+          <select id="filter-incumbent">
+            <option value="ALL">All 10 Incumbents</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="filter-trigger">Buying Trigger</label>
+          <select id="filter-trigger">
+            <option value="ALL">All Buying Triggers</option>
+            <option value="PRICE_HIKE_SHOCK">Price Hike &amp; Tier Cliff</option>
+            <option value="MANDATORY_ONBOARDING_FEE">Mandatory Setup &amp; Contract Lock-In</option>
+            <option value="QUOTA_CREDIT_TAX">Usage Cap &amp; Credit Burn Tax</option>
+            <option value="COMPLIANCE_DATA_GAP">EU Privacy &amp; Attribution Gap</option>
+            <option value="UX_BLOAT_CHURN">Enterprise Bloat &amp; Workflow Friction</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="filter-sort">Sort Order</label>
+          <select id="filter-sort">
+            <option value="score">Intent Score (High &rarr; Low)</option>
+            <option value="recent">Most Recent First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-meta-row">
+        <span id="radar-count-label" class="mono muted">Loading verified signals...</span>
+        <button type="button" id="reset-filters-btn" class="btn btn-outline btn-xs hidden">Reset Filters</button>
+      </div>
+
+      <div id="signals-grid" class="signals-grid"></div>
+    </section>
+
+    <!-- TAB 2: PRICE-HIKE & TCO MATRIX -->
+    <section id="view-matrix" class="panel-section hidden" aria-label="Price-Hike and TCO Matrix">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">B2B PROCUREMENT BENCHMARKS &middot; FX BASELINE US$1.00 = HK$7.80</span>
+          <h1>Price-Hike Tracker &amp; B2B TCO Seat Calculator</h1>
+          <p class="muted">Compare 10 overpriced enterprise suites side-by-side and quantify exact 1-year and 3-year savings (including mandatory onboarding taxes) across 1&ndash;25 seats.</p>
+        </div>
+      </div>
+
+      <div class="tco-card" id="tco-calculator-card">
+        <div class="tco-inputs">
+          <div class="field-group">
+            <label for="tco-competitor">Displaced Incumbent Vendor</label>
+            <select id="tco-competitor"></select>
+          </div>
+          <div class="field-group">
+            <label for="tco-seats">Team Seats (<span id="tco-seats-val" class="mono">5</span> seats)</label>
+            <input type="range" id="tco-seats" min="1" max="25" step="1" value="5">
+          </div>
+          <div class="field-group">
+            <label for="tco-my-price">Lean Replacement Monthly Price (US$)</label>
+            <input type="number" id="tco-my-price" min="1" max="5000" step="1" value="29">
+          </div>
+        </div>
+        <div id="tco-results" class="tco-results"></div>
+      </div>
+
+      <h2 class="sub-heading">All 10 Enterprise Incumbents &amp; Verified Pricing Triggers</h2>
+      <div class="table-wrap desktop-only-table">
+        <table class="data-table" id="incumbent-table">
+          <thead>
+            <tr>
+              <th>Incumbent</th>
+              <th>2026 Pricing</th>
+              <th>Hike / Tax Trigger</th>
+              <th>Contract Model</th>
+              <th>Primary Buyer Pain</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="incumbent-table-body"></tbody>
+        </table>
+      </div>
+      <div id="incumbent-mobile-cards" class="mobile-only-cards"></div>
+    </section>
+
+    <!-- TAB 3: B2B BATTLECARD STUDIO -->
+    <section id="view-studio" class="panel-section hidden" aria-label="B2B Battlecard Studio">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">AIO &amp; PROCUREMENT ENABLEMENT &middot; SCHEMA.ORG JSON-LD</span>
+          <h1>B2B Battlecard &amp; Schema Studio</h1>
+          <p class="muted">Generate a procurement comparison battlecard backed by live verified complaint quotes plus structured SoftwareApplication &amp; FAQPage JSON-LD markup.</p>
+        </div>
+        <div class="action-cluster">
+          <button type="button" id="copy-battlecard-btn" class="btn btn-teal">Copy HTML + JSON-LD</button>
+          <button type="button" id="copy-jsonld-btn" class="btn btn-outline">Copy JSON-LD Only</button>
+        </div>
+      </div>
+
+      <div class="toolbar-grid studio-grid">
+        <div class="field-group">
+          <label for="studio-product">Your B2B Product Name</label>
+          <input type="text" id="studio-product" value="SignalSwitch.ai" maxlength="80">
+        </div>
+        <div class="field-group">
+          <label for="studio-price">Your Monthly Price (US$)</label>
+          <input type="number" id="studio-price" value="29" min="1" max="5000">
+        </div>
+        <div class="field-group">
+          <label for="studio-competitor">Target Incumbent</label>
+          <select id="studio-competitor"></select>
+        </div>
+        <div class="field-group">
+          <label for="studio-seats">Benchmark Seats (1&ndash;25)</label>
+          <input type="number" id="studio-seats" value="5" min="1" max="25">
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div class="studio-pane">
+          <div class="pane-label">Live Procurement Battlecard Preview</div>
+          <div id="battlecard-preview" class="battlecard-preview"></div>
+        </div>
+        <div class="studio-pane">
+          <div class="pane-label">Structured JSON-LD (SoftwareApplication + FAQPage)</div>
+          <pre id="jsonld-preview" class="code-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INSTALL APP (IOS / ANDROID) -->
+    <section id="view-install" class="panel-section hidden" aria-label="Install B2B App">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">OFFLINE-READY PROGRESSIVE WEB APP &middot; ZERO APP STORE TAX</span>
+          <h1>Install SignalSwitch.ai on iPhone, iPad &amp; Android</h1>
+          <p class="muted">Full-screen standalone launch with offline Service Worker caching for all 24 buying signals, 10 incumbent benchmarks, and TCO calculators.</p>
+        </div>
+        <div id="pwa-install-pill" class="badge badge-teal">Offline Cache Ready</div>
+      </div>
+
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="install-brand-row">
+            <img src="./icons/apple-touch-icon.png" alt="SignalSwitch app icon" class="install-app-icon" width="72" height="72">
+            <div>
+              <h3>SignalSwitch.ai B2B</h3>
+              <p class="muted">Standalone HTTPS PWA hosted on GitHub Pages (HK$0 hosting cost)</p>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <img src="./icons/install-qr.png" alt="Scan QR code to install SignalSwitch B2B PWA" class="qr-img" width="180" height="180">
+            <div class="qr-meta">
+              <div class="kv-label">Live Public HTTPS URL</div>
+              <div class="qr-url mono" id="public-pwa-url">https://frebericwong.github.io/signalswitch-b2b-pwa/</div>
+              <div class="action-cluster" style="margin-top: 10px;">
+                <button type="button" id="copy-pwa-url-btn" class="btn btn-outline btn-sm">Copy Public URL</button>
+                <button type="button" id="install-pwa-btn" class="btn btn-teal btn-sm">Install on Android / Desktop</button>
+              </div>
+              <p class="muted small-note" id="install-prompt-hint">Tap Install or use your browser menu to pin this app to your home screen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-card">
+          <h3>iPhone / iPad Safari (3-Step Install)</h3>
+          <ol class="install-steps">
+            <li><strong>Step 1 &mdash; Open in Safari:</strong> Scan the QR code or open <span class="mono">https://frebericwong.github.io/signalswitch-b2b-pwa/</span> directly in iOS Safari.</li>
+            <li><strong>Step 2 &mdash; Tap Share:</strong> Tap the bottom <strong>Share</strong> icon and scroll down to select <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Step 3 &mdash; Confirm:</strong> Verify the <strong>SignalSwitch</strong> icon and tap <strong>Add</strong> for instant offline-capable standalone access.</li>
+          </ol>
+
+          <h3 style="margin-top: 18px;">Android Chrome / Edge (3-Step Install)</h3>
+          <ol class="install-steps">
+            <li><strong>Step 1 &mdash; Open HTTPS URL:</strong> Visit the public GitHub Pages URL in Google Chrome or Microsoft Edge.</li>
+            <li><strong>Step 2 &mdash; Trigger Prompt:</strong> Tap <strong>Install on Android / Desktop</strong> on the left or open the browser <strong>&vellip;</strong> menu.</li>
+            <li><strong>Step 3 &mdash; Add App:</strong> Tap <strong>Install app / Add to Home screen</strong> to cache all 24 signals for offline field access.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>SignalSwitch.ai B2B Commercial Edition</span>
+        <span class="sep">&middot;</span>
+        <span>Official Public APIs Only &middot; Zero Private PII &middot; Human-in-the-Loop</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="open-ceo-drawer-btn" class="footer-console-link">Executive Console</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE FIXED BOTTOM NAV (SINGLE-THUMB ERGONOMIC) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="m-tab active" data-view="radar">
+      <span class="m-dot" aria-hidden="true">01</span>
+      <span>Intent Radar</span>
+    </button>
+    <button type="button" class="m-tab" data-view="matrix">
+      <span class="m-dot" aria-hidden="true">02</span>
+      <span>TCO Matrix</span>
+    </button>
+    <button type="button" class="m-tab" data-view="studio">
+      <span class="m-dot" aria-hidden="true">03</span>
+      <span>Battlecards</span>
+    </button>
+    <button type="button" class="m-tab" data-view="install">
+      <span class="m-dot" aria-hidden="true">04</span>
+      <span>Install App</span>
+    </button>
+  </nav>
+
+  <!-- OWNER EXECUTIVE CONSOLE DRAWER (ISOLATED CANTONESE CEO MOBILE OPS) -->
+  <div id="ceo-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ceo-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">OWNER OPS CONSOLE &middot; ISOLATED VIEW</span>
+          <h2 id="ceo-drawer-title">SignalSwitch.ai CEO 行動指揮室</h2>
+        </div>
+        <button type="button" id="close-ceo-drawer-btn" class="btn btn-outline btn-sm" aria-label="Close Executive Console">關閉</button>
+      </div>
+      <div class="drawer-body" id="ceo-drawer-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

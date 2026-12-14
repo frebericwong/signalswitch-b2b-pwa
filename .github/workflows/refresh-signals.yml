@@ -1,0 +1,29 @@
+name: Refresh 6h Live B2B Signals Bundle
+
+on:
+  schedule:
+    - cron: "25 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh Live Public Signals (HN Algolia + Dev.to)
+        run: python3 scripts/cloud_refresh_signals.py
+      - name: Commit updated signals_bundle.json if changed
+        run: |
+          git config user.name "signalswitch-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if ! git diff --quiet data/signals_bundle.json; then
+            git add data/signals_bundle.json
+            git commit -m "chore: automated 6h B2B signal bundle refresh"
+            git push
+          fi
