@@ -2,18 +2,18 @@
   "schema_version": "2.0.0",
   "product": "SignalSwitch.ai B2B Commercial Edition",
   "live_url": "https://frebericwong.github.io/signalswitch-b2b-pwa/",
-  "generated_at_utc": "2026-12-14T14:19:55Z",
+  "generated_at_utc": "2026-12-19T13:08:32Z",
   "usd_to_hkd": 7.8,
   "prefilter_stats": {
-    "unique_raw_items_scanned": 84,
-    "noise_dropped_by_regex": 83,
-    "noise_drop_rate_pct": 98.81,
+    "unique_raw_items_scanned": 85,
+    "noise_dropped_by_regex": 84,
+    "noise_drop_rate_pct": 98.82,
     "passed_regex_prefilter": 1,
     "llm_spend_hkd": 0.0,
     "drop_reason_breakdown": {
-      "no_target_competitor_match": 73,
-      "noise_regex_excluded": 3,
-      "no_churn_or_pain_intent": 7
+      "no_target_competitor_match": 69,
+      "noise_regex_excluded": 4,
+      "no_churn_or_pain_intent": 10
     }
   },
   "cfo_guardrails": {
@@ -25,6 +25,36 @@
   },
   "signals_count": 24,
   "signals": [
+    {
+      "id": "hn_50963877",
+      "source_platform": "hackernews",
+      "source_url": "https://news.ycombinator.com/item?id=50963877",
+      "author": "thatsabadlook",
+      "author_handle": "thatsabadlook",
+      "published_at": "2026-12-19T11:02:11Z",
+      "title": "Ask HN: How can one help improve open models?",
+      "quote_snippet": "Talk with people about them. Mention them as a truly viable alternative when people shill oai and anthropic for 99% of tasks. Join the community behind them. Share tips and tricks. Help people set them up and make budget builds. Archive them. Write blogs about them. Send lette...",
+      "category": "gtm_listening_clay",
+      "intent_score": 74,
+      "pain_tag": "alternative_intent",
+      "recommended_reply_draft": "Appreciate the candid breakdown on Mention (@thatsabadlook). Teams switching away from legacy suites usually win early traction by publishing a transparent side-by-side TCO + setup comparison page for active switchers.",
+      "vs_competitor_name": "Mention",
+      "vs_savings_note": "Captured via 100% official hackernews public API after HK$0 regex prefilter.",
+      "data_provenance": "live_public_api",
+      "incumbent_slug": "mention",
+      "matched_incumbents": [
+        "mention"
+      ],
+      "trigger_code": "UX_BLOAT_CHURN",
+      "trigger_label": "Enterprise Bloat & Workflow Friction",
+      "buyer_persona": "SaaS Founder / Product Lead",
+      "deal_stage": "Signal Captured — Ready for Outreach",
+      "b2b_playbooks": {
+        "founder_peer": "Appreciate the candid breakdown on Mention (@thatsabadlook). Teams switching away from legacy suites usually win early traction by publishing a transparent side-by-side TCO + setup comparison page for active switchers.",
+        "tco_roi": "Hi @thatsabadlook — running the 1-year TCO math against Mention: eliminating enterprise lock-in, per-seat bloat, and usage taxes cuts annual spend dramatically while keeping compliance 100% public-API clean.",
+        "agency_abm": "Hey @thatsabadlook — for RevOps and growth agencies tracking Mention churn (Enterprise Bloat & Workflow Friction), routing verified public buyer threads directly into HubSpot/Pipedrive/Attio creates ad-free pipeline."
+      }
+    },
     {
       "id": "hn_50756546",
       "source_platform": "hackernews",
@@ -719,36 +749,6 @@
         "founder_peer": "UI/scraper breakage and noise floods are the exact two failures of traditional listening tools. Relying strictly on unauthenticated official APIs (HN Algolia, Dev.to, GitHub, StackExchange, public RSS) + deterministic pre-filtering before LLM scoring keeps false positives low and compliance clean.",
         "tco_roi": "Hi @rade_markoski — running the 1-year TCO math against Brand24 / Mention / Scrapers: Replaces brittle login-wall scrapers & US$199-$599/mo enterprise suites with 100% official public APIs + HK$0 regex pre-filtering. Switching buyers compare Year-1 total cost (base seats + hidden onboarding/usage taxes) before committing. A transparent 'Brand24 / Mention / Scrapers Alternative' breakdown with verified buyer math converts switchers organically at US$29/mo vs enterprise lock-in.",
         "agency_abm": "Hey @rade_markoski — for agencies & RevOps teams managing multiple accounts off Brand24 / Mention / Scrapers, the real killer is per-seat / response / credit escalation (Enterprise Bloat & Workflow Friction). Exporting verified switching threads straight into HubSpot, Pipedrive, or Attio alongside a white-label comparison page turns Brand24 / Mention / Scrapers renewal shock into predictable pipeline without paid ad spend."
-      }
-    },
-    {
-      "id": "devto_5257970",
-      "source_platform": "devto",
-      "source_url": "https://dev.to/devsignal_eng/why-homepage-pixel-scanners-miss-paid-ad-spend-live-check-on-10-saas-domains-28dm",
-      "author": "devsignal_eng",
-      "published_at": "2026-12-14T01:54:12Z",
-      "title": "Why Homepage Pixel Scanners Miss Paid Ad Spend (Live Check on 10 SaaS Domains)",
-      "quote_snippet": "When teams qualify B2B leads or monitor competitors, they usually pick one signal: either scrape homepage HTML for ad pixels, or look up the brand manually in Google Ads Transparency Center. Both approaches break in predictable ways. I ran a quick check across 10...",
-      "category": "gtm_listening_clay",
-      "intent_score": 72,
-      "pain_tag": "clay_single_source_signal_blindspot",
-      "recommended_reply_draft": "Really sharp empirical check across those 10 SaaS domains—relying on single-source homepage pixels misses huge real buyer/spend intent. Cross-verifying public APIs cleanly without credit bloat is a huge gap for lean B2B GTM teams.",
-      "vs_competitor_name": "Clay.com / BuiltWith",
-      "vs_savings_note": "Avoids US$185-$495/mo Clay enrichment credit waste by pairing multi-source public signals at US$29/mo (84%-94% cheaper).",
-      "data_provenance": "live_public_api",
-      "author_handle": "devsignal_eng",
-      "incumbent_slug": "clay",
-      "matched_incumbents": [
-        "clay"
-      ],
-      "trigger_code": "QUOTA_CREDIT_TAX",
-      "trigger_label": "Usage Cap & Credit Burn Tax",
-      "buyer_persona": "Head of RevOps / Growth Agency",
-      "deal_stage": "Signal Captured — Ready for Outreach",
-      "b2b_playbooks": {
-        "founder_peer": "Really sharp empirical check across those 10 SaaS domains—relying on single-source homepage pixels misses huge real buyer/spend intent. Cross-verifying public APIs cleanly without credit bloat is a huge gap for lean B2B GTM teams.",
-        "tco_roi": "Hi @devsignal_eng — running the 1-year TCO math against Clay.com / BuiltWith: Avoids US$185-$495/mo Clay enrichment credit waste by pairing multi-source public signals at US$29/mo (84%-94% cheaper). Switching buyers compare Year-1 total cost (base seats + hidden onboarding/usage taxes) before committing. A transparent 'Clay.com / BuiltWith Alternative' breakdown with verified buyer math converts switchers organically at US$29/mo vs enterprise lock-in.",
-        "agency_abm": "Hey @devsignal_eng — for agencies & RevOps teams managing multiple accounts off Clay.com / BuiltWith, the real killer is per-seat / response / credit escalation (Usage Cap & Credit Burn Tax). Exporting verified switching threads straight into HubSpot, Pipedrive, or Attio alongside a white-label comparison page turns Clay.com / BuiltWith renewal shock into predictable pipeline without paid ad spend."
       }
     }
   ],
