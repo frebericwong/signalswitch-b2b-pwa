@@ -2,18 +2,18 @@
   "schema_version": "2.0.0",
   "product": "SignalSwitch.ai B2B Commercial Edition",
   "live_url": "https://frebericwong.github.io/signalswitch-b2b-pwa/",
-  "generated_at_utc": "2026-12-19T13:08:32Z",
+  "generated_at_utc": "2026-12-22T19:15:47Z",
   "usd_to_hkd": 7.8,
   "prefilter_stats": {
-    "unique_raw_items_scanned": 85,
-    "noise_dropped_by_regex": 84,
-    "noise_drop_rate_pct": 98.82,
+    "unique_raw_items_scanned": 86,
+    "noise_dropped_by_regex": 85,
+    "noise_drop_rate_pct": 98.84,
     "passed_regex_prefilter": 1,
     "llm_spend_hkd": 0.0,
     "drop_reason_breakdown": {
-      "no_target_competitor_match": 69,
-      "noise_regex_excluded": 4,
-      "no_churn_or_pain_intent": 10
+      "no_target_competitor_match": 75,
+      "noise_regex_excluded": 2,
+      "no_churn_or_pain_intent": 7
     }
   },
   "cfo_guardrails": {
@@ -25,6 +25,36 @@
   },
   "signals_count": 24,
   "signals": [
+    {
+      "id": "hn_51009997",
+      "source_platform": "hackernews",
+      "source_url": "https://news.ycombinator.com/item?id=51009997",
+      "author": "rkozik1989",
+      "author_handle": "rkozik1989",
+      "published_at": "2026-12-22T17:24:44Z",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "quote_snippet": "Owning your own infrastructure is the only way to build sustainable businesses, but that's not to say you shouldn't leverage third-party platforms like AWS, Mailchimp, or Claude/ChatGPT. You just need a way of seamlessly switching to backup solution that's on servers you contr...",
+      "category": "crm_email_hubspot",
+      "intent_score": 74,
+      "pain_tag": "churn_migration",
+      "recommended_reply_draft": "Appreciate the candid breakdown on Mailchimp (@rkozik1989). Teams switching away from legacy suites usually win early traction by publishing a transparent side-by-side TCO + setup comparison page for active switchers.",
+      "vs_competitor_name": "Mailchimp",
+      "vs_savings_note": "Captured via 100% official hackernews public API after HK$0 regex prefilter.",
+      "data_provenance": "live_public_api",
+      "incumbent_slug": "mailchimp",
+      "matched_incumbents": [
+        "mailchimp"
+      ],
+      "trigger_code": "UX_BLOAT_CHURN",
+      "trigger_label": "Enterprise Bloat & Workflow Friction",
+      "buyer_persona": "SaaS Founder / Product Lead",
+      "deal_stage": "Signal Captured — Ready for Outreach",
+      "b2b_playbooks": {
+        "founder_peer": "Appreciate the candid breakdown on Mailchimp (@rkozik1989). Teams switching away from legacy suites usually win early traction by publishing a transparent side-by-side TCO + setup comparison page for active switchers.",
+        "tco_roi": "Hi @rkozik1989 — running the 1-year TCO math against Mailchimp: eliminating enterprise lock-in, per-seat bloat, and usage taxes cuts annual spend dramatically while keeping compliance 100% public-API clean.",
+        "agency_abm": "Hey @rkozik1989 — for RevOps and growth agencies tracking Mailchimp churn (Enterprise Bloat & Workflow Friction), routing verified public buyer threads directly into HubSpot/Pipedrive/Attio creates ad-free pipeline."
+      }
+    },
     {
       "id": "hn_50963877",
       "source_platform": "hackernews",
@@ -718,37 +748,6 @@
         "founder_peer": "The '50+ irrelevant F5Bot alerts a day' pain is so real—keyword matching without churn/buying-intent filtering just creates a second inbox chore. Scoring intent and learning from thumbs-up/down feedback is the right moat here.",
         "tco_roi": "Hi @rklosowski — running the 1-year TCO math against F5Bot / Brand24: Eliminates 90%+ false-positive alert fatigue of free keyword bots AND undercuts Brand24 (US$199-$249/mo) at US$29/mo (saves HK$1,326-$1,716/mo). Switching buyers compare Year-1 total cost (base seats + hidden onboarding/usage taxes) before committing. A transparent 'F5Bot / Brand24 Alternative' breakdown with verified buyer math converts switchers organically at US$29/mo vs enterprise lock-in.",
         "agency_abm": "Hey @rklosowski — for agencies & RevOps teams managing multiple accounts off F5Bot / Brand24, the real killer is per-seat / response / credit escalation (Usage Cap & Credit Burn Tax). Exporting verified switching threads straight into HubSpot, Pipedrive, or Attio alongside a white-label comparison page turns F5Bot / Brand24 renewal shock into predictable pipeline without paid ad spend."
-      }
-    },
-    {
-      "id": "hn_46206017",
-      "source_platform": "hackernews",
-      "source_url": "https://news.ycombinator.com/item?id=46206017",
-      "author": "rade_markoski",
-      "published_at": "2025-12-09T15:32:36.000Z",
-      "title": "Has anyone automated social listening for Reddit/LinkedIn/ with decent accuracy?",
-      "quote_snippet": "So far, most tools I’ve tested either: • grab way too much irrelevant noise • miss actual buyer‑intent posts • or break when platforms change UI/API I’m currently testing OptaReach, which claims to monitor multiple platforms and surface posts where users explicitly ask...",
-      "category": "gtm_listening_clay",
-      "intent_score": 75,
-      "pain_tag": "social_listening_noise_and_scraper_breakage",
-      "recommended_reply_draft": "UI/scraper breakage and noise floods are the exact two failures of traditional listening tools. Relying strictly on unauthenticated official APIs (HN Algolia, Dev.to, GitHub, StackExchange, public RSS) + deterministic pre-filtering before LLM scoring keeps false positives low and compliance clean.",
-      "vs_competitor_name": "Brand24 / Mention / Scrapers",
-      "vs_savings_note": "Replaces brittle login-wall scrapers & US$199-$599/mo enterprise suites with 100% official public APIs + HK$0 regex pre-filtering.",
-      "data_provenance": "live_public_api",
-      "author_handle": "rade_markoski",
-      "incumbent_slug": "brand24",
-      "matched_incumbents": [
-        "brand24",
-        "mention"
-      ],
-      "trigger_code": "UX_BLOAT_CHURN",
-      "trigger_label": "Enterprise Bloat & Workflow Friction",
-      "buyer_persona": "SaaS Founder / Product Lead",
-      "deal_stage": "Signal Captured — Ready for Outreach",
-      "b2b_playbooks": {
-        "founder_peer": "UI/scraper breakage and noise floods are the exact two failures of traditional listening tools. Relying strictly on unauthenticated official APIs (HN Algolia, Dev.to, GitHub, StackExchange, public RSS) + deterministic pre-filtering before LLM scoring keeps false positives low and compliance clean.",
-        "tco_roi": "Hi @rade_markoski — running the 1-year TCO math against Brand24 / Mention / Scrapers: Replaces brittle login-wall scrapers & US$199-$599/mo enterprise suites with 100% official public APIs + HK$0 regex pre-filtering. Switching buyers compare Year-1 total cost (base seats + hidden onboarding/usage taxes) before committing. A transparent 'Brand24 / Mention / Scrapers Alternative' breakdown with verified buyer math converts switchers organically at US$29/mo vs enterprise lock-in.",
-        "agency_abm": "Hey @rade_markoski — for agencies & RevOps teams managing multiple accounts off Brand24 / Mention / Scrapers, the real killer is per-seat / response / credit escalation (Enterprise Bloat & Workflow Friction). Exporting verified switching threads straight into HubSpot, Pipedrive, or Attio alongside a white-label comparison page turns Brand24 / Mention / Scrapers renewal shock into predictable pipeline without paid ad spend."
       }
     }
   ],
